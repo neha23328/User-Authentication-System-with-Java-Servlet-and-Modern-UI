@@ -1,0 +1,307 @@
+/* ================= GLOBAL STYLES ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: url("https://backiee.com/static/wallpapers/1000x563/398232.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* ================= HEADER ================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 12.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.navbar a {
+    font-size: 16px;
+    color: #e4e4e4;
+    text-decoration: none;
+    margin-right: 30px;
+    position: relative;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: #e4e4e4;
+    transform: scaleX(0);
+    transition: .4s;
+}
+
+.navbar a:hover::after {
+    transform: scaleX(1);
+}
+
+.search-bar {
+    width: 250px;
+    height: 45px;
+    border: 2px solid #e4e4e4;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    padding-left: 10px;
+}
+
+.search-bar button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.search-bar i {
+    color: #fff;
+    font-size: 20px;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+    z-index: -1;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    height: 550px;
+    background: url("https://backiee.com/static/wallpapers/1000x563/398232.jpg") no-repeat center;
+    background-size: cover;
+    border-radius: 10px;
+    display: flex;
+}
+
+/* ================= LEFT CONTENT ================= */
+.content {
+    width: 58%;
+    padding: 50px;
+    background: transparent;
+    color: #fff;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 30px;
+    margin-bottom: 180px;
+}
+
+.text-sci h2 {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.text-sci span {
+    font-size: 25px;
+}
+
+.text-sci p {
+    margin: 20px 0;
+}
+
+.social-icons a i {
+    color: #fff;
+    font-size: 22px;
+    margin-right: 10px;
+}
+
+/* ================= RIGHT BOX ================= */
+.logreg-box {
+    width: calc(100% - 58%);
+    background: transparent;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Form Box */
+.form-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    border-radius: 10px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(0%);
+    transition: transform 0.5s ease;
+}
+
+.form-box.register {
+    transform: translateX(100%);
+}
+
+/* Show register when active */
+.logreg-box.active .form-box.login {
+    transform: translateX(-100%);
+}
+
+.logreg-box.active .form-box.register {
+    transform: translateX(0%);
+}
+
+/* ================= FORM CONTENT ================= */
+.form-box h2 {
+    font-size: 32px;
+    text-align: center;
+    color: #fff;
+}
+
+.input-box {
+    position: relative;
+    width: 340px;
+    height: 50px;
+    border-bottom: 2px solid #fff;
+    margin: 30px 0 40px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+    padding-right: 28px;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-weight: 500;
+    pointer-events: none;
+    transition: 0.5s ease;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+    top: -5px;
+}
+
+.input-box .icon {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    font-size: 19px;
+    color: #fff;
+}
+
+/* Remember & Forgot */
+.remember-forget {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.remember-forget label input {
+    accent-color: #fff;
+    margin-right: 5px;
+}
+
+.remember-forget a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.remember-forget a:hover {
+    text-decoration: underline;
+}
+
+/* ================= BUTTONS ================= */
+.form-box.login .btn {
+    background: #c4103d; /* Sign In original color */
+    width: 100%;
+    height: 45px;
+    border: none;
+    outline: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+.form-box.register .btn {
+    background: #0b7dda; /* Sign Up original color */
+    width: 100%;
+    height: 45px;
+    border: none;
+    outline: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+/* ================= LOGIN/REGISTER LINKS ================= */
+.login-register {
+    font-size: 14.5px;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.login-register a {
+    color: white; /* desired color */
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-register a:hover {
+    color: #ff4081; /* hover color */
+    text-decoration: underline;
+}
+
+
+/* ================= SIGN UP FORM ================= */
+.form-box.register {
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(20px);
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
